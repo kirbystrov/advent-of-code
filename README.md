@@ -35,6 +35,7 @@ advent-of-code/
 |-----:|-----:|------------|:--:|:---:|
 
 | 2026 | 01   | Dusty Shed | ✅ | ✅  |
+| 2026 | 02   | Fulminating Farmland | ✅ | ✅  |
 
 
 
