@@ -22,6 +22,7 @@ advent-of-code/
 | 2026 | 01   | Dusty Shed           | ✅ | ✅  |
 | 2026 | 02   | Fulminating Farmland | ✅ | ✅  |
 | 2026 | 03   | Foggy Forest         | ✅ | ✅  |
+| 2026 | 04   | Perilous Pier        | ✅ | ✅  |
 
 ## ▶️ Запуск
 
@@ -39,9 +40,9 @@ Get-Content 2026\day01\input.txt | python 2026\day01\solution.py
 
 ## 🔒 Про `input.txt`
 
-Файлы `input.txt` содержат **персональные входные данные** Advent of Code.
+Файлы `input.txt` содержат **входные данные** Advent of Code.
 По правилам AoC их нельзя публиковать, поэтому они перечислены в `.gitignore`
-и в репозиторий не попадают. Чтобы запустить чужое решение, положи свой
+и в репозиторий не попадают. Чтобы запустить решение, положи свой
 `input.txt` рядом с `solution.py`.
 
 ---
