@@ -25,6 +25,7 @@ advent-of-code/
 | 2026 | 04   | Perilous Pier        | ✅ | ✅  |
 | 2026 | 05   | Rhythmic Factory     | ✅ | ✅  |
 | 2026 | 06   | Obscured Airfield    | ✅ | ✅  |
+| 2026 | 07   | Lava Flows           | ✅ | ✅  |
 
 ## ▶️ Запуск
 
