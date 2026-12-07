@@ -24,6 +24,7 @@ advent-of-code/
 | 2026 | 03   | Foggy Forest         | ✅ | ✅  |
 | 2026 | 04   | Perilous Pier        | ✅ | ✅  |
 | 2026 | 05   | Rhythmic Factory     | ✅ | ✅  |
+| 2026 | 06   | Obscured Airfield    | ✅ | ✅  |
 
 ## ▶️ Запуск
 
