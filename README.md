@@ -26,6 +26,7 @@ advent-of-code/
 | 2026 | 05   | Rhythmic Factory     | ✅ | ✅  |
 | 2026 | 06   | Obscured Airfield    | ✅ | ✅  |
 | 2026 | 07   | Lava Flows           | ✅ | ✅  |
+| 2026 | 08   | Word Pass            | ✅ | ✅  |
 
 ## ▶️ Запуск
 
