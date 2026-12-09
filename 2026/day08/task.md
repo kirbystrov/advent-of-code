@@ -1,3 +1,50 @@
+# Day 8: Word Pass
+
+## Problem
+
+A mountain pass is the entrance to an underground neutrino collector. The
+password is generated "anticryptographically" from a **seed** (a short string)
+and the parameters **password start** and **password length** (your puzzle
+input).
+
+Extension algorithm: at step `N` (starting from 1), take `N` letters starting
+from the `N`-th letter of the string and append them **in reverse** to the end
+of the string.
+
+Example (seed `abcde`):
+
+```
+Step 1: abcde → abcdea
+Step 2: abcdea → abcdeacb
+Step 3: abcdeacb → abcdeacbedc
+...
+```
+
+The password is `password length` characters starting from the
+`password start`-th letter (1-based) in a sufficiently long string.
+
+---
+
+## Part 1
+
+Seed, start and length are given directly. Keep extending the string until it
+covers `start + length - 1`, then slice out the needed chunk.
+
+**Answer:** jgbgqwfjgqnkfwbg
+
+---
+
+## Part 2
+
+Add `100 000 000 000 000` to `password start` — a string of that length won't
+fit in memory. So compute the needed characters **one by one**, recursively
+tracing where each one came from: at step `k` the suffix
+`reverse(s[k-1 : 2k-1])` is appended, and the length after step `k` is
+`len(seed) + k(k+1)/2`. Find `k` from the position (via square root), then
+the source index.
+
+**Answer:** kfjqgbwnkffwqgbw
+
 ﻿# Day 8: Word Pass
 
 ## Условие
