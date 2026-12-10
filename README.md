@@ -27,6 +27,8 @@ advent-of-code/
 | 2026 | 07  | Lava Flows           | ✅ | ✅  |
 | 2026 | 08  | Word Pass            | ✅ | ✅  |
 | 2026 | 09  | Peaceful Parlor      | ✅ | ✅  |
+| 2026 | 10   | Icy Expanse          | ✅ | ✅  |
+
 
 ## ▶️ Running
 
@@ -121,6 +123,7 @@ advent-of-code/
 | 2026 | 07   | Lava Flows           | ✅ | ✅  |
 | 2026 | 08   | Word Pass            | ✅ | ✅  |
 | 2026 | 09   | Peaceful Parlor      | ✅ | ✅  |
+| 2026 | 10   | Icy Expanse          | ✅ | ✅  |
 
 ## ▶️ Запуск
 
