@@ -30,7 +30,7 @@ Running the sample program on item number `2026` yields location ID `3545`.
 
 > What location ID does the logistics software report for item number 2026?
 
-**Answer:** 261
+**Answer:** 3475220307
 
 \---
 
@@ -46,7 +46,7 @@ For the sample program, exactly `40` location IDs produce item number `2026`.
 
 > How many location IDs produce item number 2026?
 
-**Answer:** 239
+**Answer:** 144448761156520
 
 \---
 
@@ -104,7 +104,7 @@ total integer count across the final interval union.
 
 > What location ID does the logistics software report for item number 2026?
 
-**Ответ:** 261
+**Ответ:** 3475220307
 
 \---
 
@@ -121,7 +121,7 @@ total integer count across the final interval union.
 
 > How many location IDs produce item number 2026?
 
-**Ответ:** 239
+**Ответ:** 144448761156520
 
 \---
 

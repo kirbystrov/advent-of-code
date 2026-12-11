@@ -1,4 +1,4 @@
-# Day 9: Peaceful Parlor
+﻿# Day 9: Peaceful Parlor
 
 ## Problem
 
@@ -52,6 +52,7 @@ This is backtracking with pruning:
 - **cycle check** — when all cells are pinned, verify it is one loop.
 
 **Answer:** 8755174052﻿
+
 
 # Day 9: Peaceful Parlor
 ## Условие
