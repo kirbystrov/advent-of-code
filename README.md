@@ -28,6 +28,7 @@ advent-of-code/
 | 2026 | 08  | Word Pass            | ✅ | ✅  |
 | 2026 | 09  | Peaceful Parlor      | ✅ | ✅  |
 | 2026 | 10   | Icy Expanse          | ✅ | ✅  |
+| 2026 | 11   | Sprawling Warehouse  | ✅ | ✅  |
 
 
 ## ▶️ Running
@@ -124,6 +125,7 @@ advent-of-code/
 | 2026 | 08   | Word Pass            | ✅ | ✅  |
 | 2026 | 09   | Peaceful Parlor      | ✅ | ✅  |
 | 2026 | 10   | Icy Expanse          | ✅ | ✅  |
+| 2026 | 11   | Sprawling Warehouse  | ✅ | ✅  |
 
 ## ▶️ Запуск
 
