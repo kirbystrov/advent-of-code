@@ -29,6 +29,7 @@ advent-of-code/
 | 2026 | 09  | Peaceful Parlor      | ✅ | ✅  |
 | 2026 | 10   | Icy Expanse          | ✅ | ✅  |
 | 2026 | 11   | Sprawling Warehouse  | ✅ | ✅  |
+| 2026 | 12   | Unfathomable Workshop | ✅ | ✅  |
 
 
 ## ▶️ Running
@@ -90,6 +91,38 @@ Possible speed-up: make `check_connectivity` incremental (only re-check cells
 touched by the last propagation) — the current version re-scans all 19k cells
 on every branch.
 
+### Day 12 — Unfathomable Workshop (the huge-map one)
+
+**Part 1 (shortest path through the expanded workshop):**
+The fully expanded map is 9,765,625×9,765,625 tiles — impossible to build.
+Instead, each room type is abstracted by its four **ports** (the single opening
+on each outer wall: top, right, bottom, left). For every room type the
+following are precomputed on the mundane grid:
+
+- `M[t]` — a 4×4 matrix of distances **between ports inside the room** (BFS
+  from each port);
+- `S[t]` — distances from the **left edge** to each port;
+- `E[t]` — distances from each port to the **right edge**.
+
+Then **Dijkstra on states `(r, c, p)`** is run inside a recursive diagram:
+`(r, c)` is a cell of the recursive grid, `p` is the port used to enter/exit.
+Transitions are either **inside the room** (port `p` → port `q` with cost
+`M[grid[r][c]][p][q]`) or **to a neighbouring room** (cost `+1`, port flips to
+the opposite `OPP[p]`).
+
+Each recursive expansion recomputes `M`, `S`, `E` for every room type by
+running Dijkstra from the relevant outer ports and combining with the previous
+matrices. After **eight** iterations, Dijkstra is run once more on room `T`
+and the minimum over the right edge plus `E` is taken.
+
+This avoids materialising the giant grid: only 4×4 matrices per room type are
+stored, and Dijkstra runs on `N×N×4` states per room type per expansion
+(N = 5 in the example). The whole Part 1 runs in well under a second.
+
+**Part 2:** a gift — no additional puzzle or code. The second star is awarded
+automatically for solving Part 1, in celebration of the New Year and the
+completion of the whole Advent.
+
 ---
 
 ⭐ — part 1 solved · ⭐⭐ — both parts solved
@@ -126,6 +159,7 @@ advent-of-code/
 | 2026 | 09   | Peaceful Parlor      | ✅ | ✅  |
 | 2026 | 10   | Icy Expanse          | ✅ | ✅  |
 | 2026 | 11   | Sprawling Warehouse  | ✅ | ✅  |
+| 2026 | 12   | Unfathomable Workshop | ✅ | ✅  |
 
 ## ▶️ Запуск
 
@@ -188,6 +222,39 @@ Get-Content 2026\day01\input.txt | python 2026\day01\solution.py
 Возможное ускорение: сделать `check_connectivity` инкрементальным
 (перепроверять только клетки, затронутые последним распространением) —
 текущая версия пересканирует все 19k клеток на каждой ветке.
+
+### День 12 — Unfathomable Workshop (день с гигантской картой)
+
+**Часть 1 (кратчайший путь через расширенную мастерскую):**
+Полностью развёрнутая карта — 9 765 625×9 765 625 клеток, построить её
+невозможно. Вместо этого каждый тип комнаты абстрагируется четырьмя
+**портами** (единственный проём на каждой внешней стене: верх, право, низ,
+лево). Для каждого типа комнаты на обычной сетке заранее вычисляются:
+
+- `M[t]` — матрица 4×4 расстояний **между портами внутри комнаты** (BFS от
+  каждого порта);
+- `S[t]` — расстояния от **левого края** до каждого порта;
+- `E[t]` — расстояния от каждого порта до **правого края**.
+
+Затем запускается **Dijkstra по состояниям `(r, c, p)`** внутри рекурсивной
+диаграммы: `(r, c)` — клетка рекурсивной сетки, `p` — порт, через который
+входим/выходим. Переходы — либо **внутри комнаты** (порт `p` → порт `q` со
+стоимостью `M[grid[r][c]][p][q]`), либо **в соседнюю комнату** (стоимость
+`+1`, порт меняется на противоположный `OPP[p]`).
+
+Каждое рекурсивное расширение пересчитывает `M`, `S`, `E` для каждого типа
+комнаты: Dijkstra от нужных внешних портов + комбинация с предыдущими
+матрицами. После **восьми** итераций запускается Dijkstra ещё раз для комнаты
+`T` и берётся минимум по правому краю плюс `E`.
+
+Это позволяет не материализовать гигантскую сетку: хранятся только матрицы
+4×4 на тип комнаты, а Dijkstra работает по `N×N×4` состояниям на тип комнаты
+за расширение (N = 5 в примере). Вся часть 1 выполняется заметно быстрее
+секунды.
+
+**Часть 2:** подарок — никакой дополнительной задачи или кода. Вторая звезда
+начисляется автоматически за решение части 1, в честь Нового года и
+завершения всего адвента.
 
 ---
 
