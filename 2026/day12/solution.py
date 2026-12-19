@@ -1,14 +1,32 @@
-import sys, re, heapq
+"""
+Advent of Code 2026 — Day 12: Unfathomable Workshop
+https://adventofcode.com/2026/day/12
+
+Part 1: shortest path from the leftmost column to the rightmost column
+        after 8 recursive expansions and a mundane deployment.
+Part 2: a gift — no additional puzzle or code (the second star is awarded
+        automatically for solving Part 1).
+"""
+
+from __future__ import annotations
+
+import heapq
+import os
+import re
+import sys
 from collections import deque
 
-INF = float('inf')
+INF = float("inf")
 STEP = [(0, -1), (1, 0), (0, 1), (-1, 0)]
 OPP = [2, 3, 0, 1]
 
 
-def parse(text):
-    lines = text.split('\n')
-    rooms, i = {}, 0
+# ─────────────────────────── parsing ───────────────────────────
+
+def parse(text: str) -> dict[str, tuple[list[str], list[str]]]:
+    lines = text.split("\n")
+    rooms: dict[str, tuple[list[str], list[str]]] = {}
+    i = 0
     while i < len(lines):
         m = re.match(r'Room "(.)":', lines[i].strip())
         if not m:
@@ -28,7 +46,9 @@ def parse(text):
     return rooms
 
 
-def solve(text, expansions=8):
+# ───────────────────────────── part 1 ─────────────────────────────
+
+def solve_part1(text: str, expansions: int = 8) -> int:
     rooms = parse(text)
     N = len(next(iter(rooms.values()))[0])
     c = N // 2
@@ -43,17 +63,17 @@ def solve(text, expansions=8):
             r, cc = q.popleft()
             for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 nr, nc = r + dr, cc + dc
-                if 0 <= nr < N and 0 <= nc < N and g[nr][nc] == '.' and (nr, nc) not in d:
+                if 0 <= nr < N and 0 <= nc < N and g[nr][nc] == "." and (nr, nc) not in d:
                     d[(nr, nc)] = d[(r, cc)] + 1
                     q.append((nr, nc))
         return d
 
     M, S, E = {}, {}, {}
     for k, (_, g) in rooms.items():
-        dp = [bfs(g, [PORTS[p]]) if g[PORTS[p][0]][PORTS[p][1]] == '.' else {} for p in range(4)]
+        dp = [bfs(g, [PORTS[p]]) if g[PORTS[p][0]][PORTS[p][1]] == "." else {} for p in range(4)]
         M[k] = [[dp[p].get(PORTS[q], INF) for q in range(4)] for p in range(4)]
-        left = bfs(g, [(r, 0) for r in range(N) if g[r][0] == '.'])
-        right = bfs(g, [(r, N - 1) for r in range(N) if g[r][N - 1] == '.'])
+        left = bfs(g, [(r, 0) for r in range(N) if g[r][0] == "."])
+        right = bfs(g, [(r, N - 1) for r in range(N) if g[r][N - 1] == "."])
         S[k] = [left.get(PORTS[p], INF) for p in range(4)]
         E[k] = [right.get(PORTS[p], INF) for p in range(4)]
 
@@ -106,14 +126,19 @@ def solve(text, expansions=8):
             S2[t] = [d.get(OUTER[q], INF) for q in range(4)]
         M, S, E = M2, S2, E2
 
-    d = dij('T', starts('T'))
-    return min(d.get((r, N - 1, q), INF) + E[names['T'][r][N - 1]][q]
+    d = dij("T", starts("T"))
+    return min(d.get((r, N - 1, q), INF) + E[names["T"][r][N - 1]][q]
                for r in range(N) for q in range(4))
 
 
-if __name__ == "__main__":
-    import os
+# ─────────────────────────────── main ───────────────────────────────
+
+def main() -> None:
     here = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(here, "input.txt"), encoding="utf-8") as f:
         text = f.read()
-    print(solve(text, 8))
+    print("Part 1:", solve_part1(text, 8))
+
+
+if __name__ == "__main__":
+    main()
